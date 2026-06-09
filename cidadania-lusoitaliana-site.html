@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cidadania Lusoitaliana — Cidadania Italiana e Portuguesa com rigor jurídico</title>
+<meta name="description" content="Três irmãs advogadas especializadas em cidadania italiana e portuguesa. Transparência, rigor jurídico e atendimento do Brasil à Europa. Santos/SP e Milão.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS — paleta inspirada nas bandeiras Itália + Portugal
+   ============================================================ */
+:root{
+  --green:#0a8a44;        /* verde bandeira */
+  --green-deep:#066a34;
+  --red:#d2202f;          /* vermelho bandeira */
+  --red-deep:#a8141f;
+  --gold:#d4a637;         /* dourado / Portugal */
+  --gold-light:#f0d27a;
+  --cream:#fbf7ee;
+  --ink:#1c1712;
+  --ink-soft:#5a5044;
+  --white:#ffffff;
+  --line:rgba(28,23,18,0.10);
+  --shadow:0 18px 50px -20px rgba(28,23,18,0.35);
+  --radius:18px;
+  --maxw:1120px;
+  --font-display:'Cormorant',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;font-family:var(--font-body);color:var(--ink);
+  background:var(--cream);line-height:1.6;overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.12;margin:0;}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+section{position:relative;}
+
+/* faixa tricolor reutilizável */
+.flag-bar{height:5px;width:100%;display:flex;}
+.flag-bar i{flex:1;}
+.flag-bar .g{background:var(--green);}
+.flag-bar .w{background:var(--white);}
+.flag-bar .r{background:var(--red);}
+.flag-bar .gold{background:var(--gold);}
+
+.eyebrow{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--red);margin-bottom:14px;
+}
+.section-title{font-size:clamp(1.9rem,6vw,2.9rem);}
+.lead{color:var(--ink-soft);font-size:1.02rem;max-width:60ch;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.95rem;
+  padding:14px 26px;border-radius:999px;cursor:pointer;border:none;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 10px 24px -10px var(--green);}
+.btn-primary:hover{transform:translateY(-3px);background:var(--green-deep);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--ink);}
+.btn-gold:hover{transform:translateY(-3px);}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--green);color:var(--green);}
+
+/* ============================================================
+   HEADER / NAV  (mobile-first)
+   ============================================================ */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(251,247,238,0.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);transition:padding .25s ease;
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;}
+.brand .mark{
+  width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+  background:conic-gradient(from 180deg,var(--green),var(--gold),var(--red),var(--green));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;box-shadow:var(--shadow);
+}
+.brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+.nav-links{display:none;}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--ink-soft);transition:color .2s;}
+.nav-links a:hover{color:var(--green);}
+.nav-cta{display:none;}
+.burger{background:none;border:none;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);position:relative;transition:.3s;}
+.burger span::before,.burger span::after{content:'';position:absolute;left:0;width:22px;height:2px;background:var(--ink);transition:.3s;}
+.burger span::before{top:-7px;}.burger span::after{top:7px;}
+.mobile-menu{
+  position:fixed;inset:64px 0 auto 0;background:var(--cream);z-index:49;
+  border-bottom:1px solid var(--line);padding:18px 20px 26px;
+  transform:translateY(-130%);transition:transform .35s ease;box-shadow:var(--shadow);
+}
+.mobile-menu.open{transform:translateY(0);}
+.mobile-menu a{display:block;padding:13px 4px;font-weight:500;border-bottom:1px solid var(--line);}
+.mobile-menu .btn{width:100%;justify-content:center;margin-top:16px;}
+
+@media(min-width:900px){
+  .nav-inner{height:76px;}
+  .nav-links{display:flex;gap:28px;}
+  .nav-cta{display:inline-flex;}
+  .burger,.mobile-menu{display:none;}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:92px 0 60px;overflow:hidden;}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 85% 0%,rgba(212,166,55,.18),transparent 60%),
+    radial-gradient(50% 50% at 0% 100%,rgba(10,138,68,.14),transparent 60%),
+    radial-gradient(40% 40% at 50% 120%,rgba(210,32,47,.10),transparent 60%);
+}
+.hero .wrap{position:relative;z-index:1;}
+.hero-grid{display:grid;gap:34px;}
+.hero h1{font-size:clamp(2.4rem,9vw,4rem);margin-bottom:18px;}
+.hero h1 .accent{
+  background:linear-gradient(120deg,var(--green),var(--gold) 55%,var(--red));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  font-style:italic;
+}
+.hero p.lead{font-size:1.1rem;margin-bottom:26px;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;}
+.hero-trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;}
+.hero-trust div{font-size:.82rem;color:var(--ink-soft);}
+.hero-trust b{display:block;font-family:var(--font-display);font-size:1.7rem;color:var(--green);line-height:1;}
+
+.hero-photo{position:relative;}
+.hero-photo .frame{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  border:5px solid #fff;position:relative;
+}
+.hero-photo .frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;}
+.hero-photo .ribbon{
+  position:absolute;left:-6px;bottom:24px;background:#fff;border-radius:14px;
+  padding:12px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+  border-left:5px solid var(--gold);
+}
+.hero-photo .ribbon .flags{font-size:1.4rem;}
+.hero-photo .ribbon span{font-size:.78rem;line-height:1.3;color:var(--ink-soft);}
+.hero-photo .ribbon b{color:var(--ink);font-size:.86rem;}
+
+@media(min-width:900px){
+  .hero{padding:140px 0 90px;}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px;}
+}
+
+/* ============================================================
+   FAIXA DE CONFIANÇA / LOGOS-TEXTO
+   ============================================================ */
+.strip{background:var(--ink);color:var(--cream);padding:26px 0;}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;align-items:center;text-align:center;}
+.strip span{font-size:.82rem;letter-spacing:.04em;color:#d8cfc0;display:flex;align-items:center;gap:8px;}
+.strip span b{color:var(--gold-light);font-weight:600;}
+
+/* ============================================================
+   SOBRE — AS TRÊS IRMÃS
+   ============================================================ */
+.about{padding:70px 0;}
+.about-grid{display:grid;gap:40px;}
+.about-photo{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:5px solid #fff;}
+.about-photo img{width:100%;object-fit:cover;}
+.sisters{display:grid;gap:14px;margin-top:26px;}
+.sister{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;
+  border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 24px -18px rgba(0,0,0,.4);
+}
+.sister .av{
+  width:46px;height:46px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:700;color:#fff;font-size:1.1rem;
+}
+.sister:nth-child(1) .av{background:var(--green);}
+.sister:nth-child(2) .av{background:var(--gold);}
+.sister:nth-child(3) .av{background:var(--red);}
+.sister b{font-size:.98rem;}
+.sister small{display:block;color:var(--ink-soft);font-size:.78rem;}
+
+@media(min-width:900px){
+  .about-grid{grid-template-columns:1fr 1fr;align-items:center;gap:60px;}
+}
+
+/* ============================================================
+   SERVIÇOS
+   ============================================================ */
+.services{padding:70px 0;background:linear-gradient(180deg,#fff,var(--cream));}
+.svc-head{text-align:center;max-width:640px;margin:0 auto 44px;}
+.svc-head .lead{margin:14px auto 0;}
+.cards{display:grid;gap:22px;}
+.card{
+  background:#fff;border-radius:var(--radius);padding:30px 26px;border:1px solid var(--line);
+  box-shadow:0 14px 40px -28px rgba(0,0,0,.5);transition:transform .25s ease,box-shadow .25s ease;
+  position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.card .top-bar{position:absolute;top:0;left:0;right:0;height:5px;}
+.card.it .top-bar{background:linear-gradient(90deg,var(--green) 33%,#fff 33% 66%,var(--red) 66%);}
+.card.pt .top-bar{background:linear-gradient(90deg,var(--green) 40%,var(--red) 40%);}
+.card.doc .top-bar{background:linear-gradient(90deg,var(--gold),var(--gold-light));}
+.card .ico{font-size:2rem;margin-bottom:14px;}
+.card h3{font-size:1.5rem;margin-bottom:10px;}
+.card p{color:var(--ink-soft);font-size:.92rem;margin:0 0 18px;}
+.card ul{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:9px;}
+.card li{display:flex;gap:9px;font-size:.88rem;color:var(--ink-soft);}
+.card li::before{content:'✦';color:var(--gold);flex:0 0 auto;}
+.card .btn{width:100%;justify-content:center;}
+
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr);}}
+
+/* ============================================================
+   BENEFÍCIOS / POR QUE
+   ============================================================ */
+.why{padding:70px 0;}
+.why-grid{display:grid;gap:18px;}
+.benefit{
+  display:flex;gap:14px;padding:20px;background:#fff;border-radius:14px;
+  border:1px solid var(--line);
+}
+.benefit .b-ico{
+  width:44px;height:44px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  background:rgba(10,138,68,.1);font-size:1.3rem;
+}
+.benefit h3{font-family:var(--font-body);font-size:1rem;font-weight:700;margin-bottom:4px;}
+.benefit p{margin:0;font-size:.86rem;color:var(--ink-soft);}
+@media(min-width:760px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ============================================================
+   PROCESSO — PASSO A PASSO
+   ============================================================ */
+.process{padding:70px 0;background:var(--ink);color:var(--cream);}
+.process .eyebrow{color:var(--gold-light);}
+.process .section-title{color:#fff;}
+.steps{display:grid;gap:18px;margin-top:40px;counter-reset:step;}
+.step{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:24px;position:relative;
+}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--gold-light);
+  display:block;margin-bottom:10px;
+}
+.step h3{font-family:var(--font-body);font-size:1.05rem;font-weight:700;margin-bottom:6px;color:#fff;}
+.step p{margin:0;font-size:.86rem;color:#cfc6b6;}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr);}}
+
+/* ============================================================
+   DEPOIMENTOS
+   ============================================================ */
+.testi{padding:70px 0;}
+.testi-grid{display:grid;gap:18px;margin-top:36px;}
+.quote{
+  background:#fff;border-radius:var(--radius);padding:26px;border:1px solid var(--line);
+  box-shadow:0 14px 40px -30px rgba(0,0,0,.5);
+}
+.quote .stars{color:var(--gold);letter-spacing:2px;margin-bottom:10px;}
+.quote p{font-style:italic;font-family:var(--font-display);font-size:1.15rem;color:var(--ink);margin:0 0 16px;}
+.quote .who{display:flex;align-items:center;gap:12px;}
+.quote .who .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--gold));display:grid;place-items:center;color:#fff;font-weight:700;}
+.quote .who b{font-size:.9rem;}
+.quote .who small{display:block;color:var(--ink-soft);font-size:.76rem;}
+@media(min-width:760px){.testi-grid{grid-template-columns:repeat(3,1fr);}}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq{padding:70px 0;background:linear-gradient(180deg,var(--cream),#fff);}
+.faq-list{max-width:760px;margin:36px auto 0;display:flex;flex-direction:column;gap:12px;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:18px 20px;font-family:var(--font-body);font-weight:600;font-size:1rem;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+.faq-q .plus{flex:0 0 auto;font-size:1.4rem;color:var(--green);transition:transform .3s;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{margin:0;padding:0 20px 20px;color:var(--ink-soft);font-size:.9rem;}
+
+/* ============================================================
+   CONTATO
+   ============================================================ */
+.contact{padding:70px 0;}
+.contact-grid{display:grid;gap:22px;margin-top:36px;}
+.office{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 14px 40px -30px rgba(0,0,0,.4);
+}
+.office .obar{height:5px;}
+.office.br .obar{background:linear-gradient(90deg,var(--green),var(--gold));}
+.office.it .obar{background:linear-gradient(90deg,var(--green) 33%,#e9e4d8 33% 66%,var(--red) 66%);}
+.office .obody{padding:26px;}
+.office h3{font-size:1.4rem;margin-bottom:4px;}
+.office .city{color:var(--red);font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;display:block;}
+.office .row{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem;color:var(--ink-soft);}
+.office .row:last-child{border-bottom:none;}
+.office .row .ri{flex:0 0 auto;}
+.office .row a:hover{color:var(--green);}
+@media(min-width:760px){.contact-grid{grid-template-columns:1fr 1fr;}}
+
+/* CTA final */
+.final-cta{margin-top:46px;background:var(--green);color:#fff;border-radius:24px;padding:46px 26px;text-align:center;position:relative;overflow:hidden;}
+.final-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(50% 80% at 80% 0%,rgba(240,210,122,.25),transparent 60%);}
+.final-cta>*{position:relative;}
+.final-cta h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:12px;}
+.final-cta p{color:#e6f5ec;max-width:50ch;margin:0 auto 26px;}
+.final-cta .btn-gold{box-shadow:0 12px 30px -12px rgba(0,0,0,.5);}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--ink);color:#cfc6b6;padding:50px 0 30px;}
+.foot-grid{display:grid;gap:28px;}
+.foot-brand .brand{color:#fff;}
+.foot-brand p{font-size:.86rem;max-width:34ch;margin-top:14px;}
+.foot-col h4{font-family:var(--font-body);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);margin:0 0 14px;}
+.foot-col a{display:block;padding:6px 0;font-size:.88rem;color:#cfc6b6;}
+.foot-col a:hover{color:#fff;}
+.socials{display:flex;gap:10px;margin-top:16px;}
+.socials a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:.9rem;transition:.2s;}
+.socials a:hover{background:var(--green);color:#fff;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:22px;font-size:.76rem;color:#8c8474;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr;}}
+
+/* WhatsApp flutuante */
+.wa-float{
+  position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;
+  background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.6rem;
+  box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s;
+}
+.wa-float:hover{transform:scale(1.08);}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="flag-bar"><i class="g"></i><i class="gold"></i><i class="r"></i></div>
+  <div class="wrap nav-inner">
+    <a href="#topo" class="brand">
+      <span class="mark">LI</span>
+      <span>Cidadania Lusoitaliana
+        <small>Itália · Portugal</small>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#sobre">Quem somos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="https://wa.me/5513996618731" class="btn btn-primary nav-cta">Falar no WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre">Quem somos</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#processo">Como funciona</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#faq">Dúvidas</a>
+  <a href="#contato">Contato</a>
+  <a href="https://wa.me/5513996618731" class="btn btn-primary">Falar no WhatsApp</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Cidadania europeia · transparência e rigor jurídico</span>
+        <h1>Transforme sua história em <span class="accent">novas oportunidades na Europa</span></h1>
+        <p class="lead">Três irmãs advogadas conduzem, do início ao fim, o seu processo de cidadania <strong>italiana</strong> e <strong>portuguesa</strong> — com transparência total, segurança jurídica e atendimento do Brasil à Europa.</p>
+        <div class="hero-cta">
+          <a href="https://wa.me/5513996618731" class="btn btn-primary">Quero um orçamento ▸</a>
+          <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+        </div>
+        <div class="hero-trust">
+          <div><b>OAB/SP</b>Lisboa · Milão</div>
+          <div><b>Brasil + Itália</b>equipe nos dois países</div>
+          <div><b>Sem limite</b>geracional (Itália)</div>
+        </div>
+      </div>
+      <div class="hero-photo reveal">
+        <div class="frame">
+          <img src="https://cidadanialusoitaliana.com.br/wp-content/uploads/2025/09/FOTOLUSOMOBILE1-1024x732.png" alt="As três irmãs advogadas da Cidadania Lusoitaliana" loading="eager">
+        </div>
+        <div class="ribbon">
+          <span class="flags">🇮🇹 🇵🇹</span>
+          <span><b>Marina, Fernanda &amp; Marcella</b><br>advogadas especialistas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRIP CONFIANÇA ============ -->
+<section class="strip">
+  <div class="wrap">
+    <span>⚖️ <b>Rigor jurídico</b> em cada etapa</span>
+    <span>🔎 <b>Busca de certidões</b> na Itália e em Portugal</span>
+    <span>🏛️ Vias <b>administrativa, judicial e consular</b></span>
+    <span>🤝 Atendimento <b>do Brasil à Europa</b></span>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <img src="https://cidadanialusoitaliana.com.br/wp-content/uploads/2025/09/SOBRE-1024x825.png" alt="Equipe da Cidadania Lusoitaliana" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Quem somos</span>
+        <h2 class="section-title">Três irmãs, uma missão:<br>a sua cidadania europeia</h2>
+        <p class="lead" style="margin-top:14px;">Somos uma família de advogadas especializadas em cidadania europeia, inscritas na <strong>OAB/SP, em Lisboa e em Milão</strong>, com formação pela Universidade NOVA de Lisboa, Università di Genova e Università di Milano. Cuidamos do seu processo com a atenção de quem trata cada cliente como parte da própria história.</p>
+        <div class="sisters">
+          <div class="sister"><span class="av">M</span><div><b>Dra. Marina Sant'Anna</b><small>Advogada · cidadania italiana e portuguesa</small></div></div>
+          <div class="sister"><span class="av">F</span><div><b>Dra. Fernanda Sant'Anna</b><small>Advogada · cidadania italiana e portuguesa</small></div></div>
+          <div class="sister"><span class="av">M</span><div><b>Dra. Marcella Sant'Anna</b><small>Advogada · cidadania italiana e portuguesa</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <span class="eyebrow">Serviços</span>
+      <h2 class="section-title">Do primeiro documento ao passaporte</h2>
+      <p class="lead">Conduzimos todo o caminho: análise de elegibilidade, busca de certidões, montagem das pastas documentais e protocolo do processo.</p>
+    </div>
+    <div class="cards">
+      <div class="card it reveal">
+        <span class="top-bar"></span>
+        <div class="ico">🇮🇹</div>
+        <h3>Cidadania Italiana</h3>
+        <p>Conquiste um dos passaportes mais valorizados do mundo, resgatando sua ascendência italiana.</p>
+        <ul>
+          <li>Linhas paterna e materna</li>
+          <li>Sem limite geracional</li>
+          <li>Vias administrativa, judicial e consular</li>
+          <li>Vários requerentes na mesma linhagem</li>
+        </ul>
+        <a href="https://wa.me/5513996618731" class="btn btn-ghost">Avaliar meu caso</a>
+      </div>
+      <div class="card pt reveal">
+        <span class="top-bar"></span>
+        <div class="ico">🇵🇹</div>
+        <h3>Cidadania Portuguesa</h3>
+        <p>Resgate suas origens e abra as portas para viver, estudar e trabalhar na Europa.</p>
+        <ul>
+          <li>Múltiplas formas de elegibilidade</li>
+          <li>Análise conforme a legislação vigente</li>
+          <li>Reconhecível a partir do Brasil</li>
+          <li>Transmissível aos descendentes</li>
+        </ul>
+        <a href="https://wa.me/5513996618731" class="btn btn-ghost">Avaliar meu caso</a>
+      </div>
+      <div class="card doc reveal">
+        <span class="top-bar"></span>
+        <div class="ico">📜</div>
+        <h3>Documentação &amp; Processo</h3>
+        <p>Cuidamos da parte mais trabalhosa: encontrar, organizar e protocolar tudo por você.</p>
+        <ul>
+          <li>Busca de certidões na Itália e em Portugal</li>
+          <li>Montagem das pastas documentais</li>
+          <li>Protocolamento de processos judiciais</li>
+          <li>Orientação sobre apostila e tradução juramentada</li>
+        </ul>
+        <a href="https://wa.me/5513996618731" class="btn btn-ghost">Falar com a equipe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUE ============ -->
+<section class="why" id="beneficios">
+  <div class="wrap">
+    <span class="eyebrow reveal">Por que reconhecer a cidadania</span>
+    <h2 class="section-title reveal">Um passaporte europeu muda tudo</h2>
+    <div class="why-grid" style="margin-top:34px;">
+      <div class="benefit reveal"><span class="b-ico">🌍</span><div><h3>Morar, estudar e trabalhar na UE</h3><p>Livre circulação por toda a União Europeia, sem barreiras de visto.</p></div></div>
+      <div class="benefit reveal"><span class="b-ico">🏥</span><div><h3>Saúde e educação de qualidade</h3><p>Acesso aos sistemas públicos europeus de saúde e ensino.</p></div></div>
+      <div class="benefit reveal"><span class="b-ico">👨‍👩‍👧</span><div><h3>Transmissão aos descendentes</h3><p>O direito conquistado passa para filhos e netos.</p></div></div>
+      <div class="benefit reveal"><span class="b-ico">🛂</span><div><h3>Um dos passaportes mais fortes do mundo</h3><p>Entrada sem visto em centenas de destinos.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESSO ============ -->
+<section class="process" id="processo">
+  <div class="wrap">
+    <span class="eyebrow">Como funciona</span>
+    <h2 class="section-title">Um caminho claro, do começo ao fim</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>Análise de elegibilidade</h3><p>Avaliamos sua linhagem e o melhor caminho — administrativo, judicial ou consular.</p></div>
+      <div class="step reveal"><h3>Busca de documentos</h3><p>Localizamos certidões de nascimento, casamento e óbito na Itália e em Portugal.</p></div>
+      <div class="step reveal"><h3>Montagem das pastas</h3><p>Organizamos apostilas e traduções juramentadas com rigor jurídico.</p></div>
+      <div class="step reveal"><h3>Protocolo &amp; passaporte</h3><p>Protocolamos o processo e orientamos a solicitação do passaporte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="testi" id="depoimentos">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:620px;margin:0 auto;">
+      <span class="eyebrow">Depoimentos</span>
+      <h2 class="section-title">Histórias que viraram passaportes</h2>
+      <p class="lead" style="margin:14px auto 0;">Clientes que confiaram na nossa condução e hoje vivem o sonho da cidadania europeia.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Processo muito mais rápido do que eu imaginava — em menos de um ano estava com tudo reconhecido, sem precisar morar na Itália."</p>
+        <div class="who"><span class="av">C</span><div><b>Cliente reconhecida</b><small>Cidadania Italiana</small></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Transparência do início ao fim. As irmãs explicaram cada etapa e eu sempre soube exatamente onde meu processo estava."</p>
+        <div class="who"><span class="av">R</span><div><b>Cliente reconhecido</b><small>Cidadania Portuguesa</small></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Cuidaram de toda a busca de certidões na Europa. Eu não teria a menor ideia de por onde começar sozinha."</p>
+        <div class="who"><span class="av">A</span><div><b>Cliente reconhecida</b><small>Busca de documentos · Itália</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:620px;margin:0 auto;">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2 class="section-title">Perguntas que todo mundo faz</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Quem tem direito à cidadania? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Descendentes de italianos (linhas paterna e materna, sem limite geracional) e cônjuges de cidadãos. Em Portugal há múltiplas formas de elegibilidade conforme a legislação específica. Fazemos a análise do seu caso individualmente.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">É possível fazer tudo a partir do Brasil? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Sim. Ambas as cidadanias são reconhecíveis sem necessidade de residência na Europa. Conduzimos o processo com nossa equipe no Brasil e na Itália.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quanto tempo leva o processo? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Varia de meses a anos, conforme o tipo de processo e o caminho escolhido — administrativo, judicial ou consular. Na análise inicial indicamos a expectativa realista para o seu caso.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quais documentos são necessários? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Principalmente certidões de nascimento, casamento e óbito. Para quem não as possui, oferecemos os serviços de Busca Itália e Busca Portugal para localizar os documentos.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Posso incluir vários familiares no mesmo processo? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Sim. É possível incluir todos os descendentes da mesma linhagem em um único processo, o que reduz os custos por requerente.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quanto custa? <span class="plus">+</span></button>
+        <div class="faq-a"><p>O orçamento é personalizado conforme o seu caso. Fale com a nossa equipe pelo WhatsApp e montamos uma proposta sob medida.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">E depois do reconhecimento? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Você solicita o passaporte no consulado ou no país de origem e passa a usufruir de todos os benefícios europeus — morar, estudar e trabalhar na UE.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:620px;margin:0 auto;">
+      <span class="eyebrow">Contato</span>
+      <h2 class="section-title">Vamos começar a sua história?</h2>
+      <p class="lead" style="margin:14px auto 0;">Atendimento de segunda a sexta, das 9h às 18h, no Brasil e na Itália.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="office br reveal">
+        <span class="obar"></span>
+        <div class="obody">
+          <h3>Escritório Brasil 🇧🇷</h3>
+          <span class="city">Santos · São Paulo</span>
+          <div class="row"><span class="ri">📍</span><span>Av. Conselheiro Nébias, 754/756 — Sala 505, Bloco A, Santos/SP, 11045-002</span></div>
+          <div class="row"><span class="ri">📞</span><a href="tel:+551333496299">+55 (13) 3349-6299</a></div>
+          <div class="row"><span class="ri">💬</span><a href="https://wa.me/5513996618731">WhatsApp +55 (13) 99661-8731</a></div>
+          <div class="row"><span class="ri">🕘</span><span>Segunda a sexta, 9h às 18h</span></div>
+        </div>
+      </div>
+      <div class="office it reveal">
+        <span class="obar"></span>
+        <div class="obody">
+          <h3>Escritório Itália 🇮🇹</h3>
+          <span class="city">Milão</span>
+          <div class="row"><span class="ri">📍</span><span>Via del Vecchio Politecnico, 7 — 20121 Milano (MI)</span></div>
+          <div class="row"><span class="ri">📞</span><a href="tel:+393517847494">+39 351 784 7494</a></div>
+          <div class="row"><span class="ri">📞</span><a href="tel:+3991230456788">+39 91230 456 788</a></div>
+          <div class="row"><span class="ri">🕘</span><span>Segunda a sexta, 9h às 18h</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-cta reveal">
+      <h2>Sua cidadania europeia começa com uma conversa</h2>
+      <p>Conte a sua história para a nossa equipe e receba uma análise do seu caso e um orçamento personalizado.</p>
+      <a href="https://wa.me/5513996618731" class="btn btn-gold">Falar no WhatsApp agora ▸</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#topo" class="brand">
+          <span class="mark">LI</span>
+          <span>Cidadania Lusoitaliana<small>Itália · Portugal</small></span>
+        </a>
+        <p>Cidadania italiana e portuguesa com transparência e rigor jurídico. Do Brasil à Europa.</p>
+        <div class="socials">
+          <a href="https://wa.me/5513996618731" aria-label="WhatsApp">💬</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="TikTok">♪</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <a href="#sobre">Quem somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#faq">Dúvidas frequentes</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="foot-col">
+        <h4>Escritórios</h4>
+        <a href="https://wa.me/5513996618731">Santos/SP — Brasil</a>
+        <a href="tel:+393517847494">Milão — Itália</a>
+        <a href="tel:+551333496299">+55 (13) 3349-6299</a>
+        <a href="https://wa.me/5513996618731">WhatsApp (13) 99661-8731</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cidadania Lusoitaliana. Todos os direitos reservados.</span>
+      <span>OAB/SP · Lisboa · Milão</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5513996618731" class="wa-float" aria-label="Falar no WhatsApp">💬</a>
+
+<script>
+// menu mobile
+const burger=document.getElementById('burger');
+const menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{
+  menu.classList.toggle('open');
+  burger.classList.toggle('active');
+});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const a=item.querySelector('.faq-a');
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight=null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      a.style.maxHeight=a.scrollHeight+'px';
+    }
+  });
+});
+
+// reveal on scroll
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
