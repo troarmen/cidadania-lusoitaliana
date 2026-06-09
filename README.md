@@ -7,7 +7,7 @@ Site estático (HTML + CSS + JavaScript puro), **mobile-first**, sem build e sem
 ## Estrutura do projeto
 
 ```
-cidadania-lusoitaliana/
+.
 ├── index.html              # marcação da página (todas as seções)
 ├── serve.py                # servidor de desenvolvimento em Python (stdlib)
 ├── README.md
@@ -28,7 +28,6 @@ cidadania-lusoitaliana/
 Requer apenas Python 3 (já vem instalado na maioria dos Linux/Mac).
 
 ```bash
-cd cidadania-lusoitaliana
 python3 serve.py
 ```
 
